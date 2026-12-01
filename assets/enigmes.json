@@ -1,0 +1,265 @@
+{
+  "pointsPerBadge": 10,
+  "challenges": [
+    {
+      "id": "research",
+      "asset": "research_hall",
+      "title": "Le mystère de la découverte",
+      "badge": { "name": "Esprit scientifique", "mark": "RE" },
+      "type": "order",
+      "scenario": "Au club sciences, deux élèves se demandent si la lumière change la croissance des plantes. Leur carnet est tombé et les pages sont mélangées.",
+      "question": "Remets les étapes de l’enquête dans l’ordre.",
+      "items": [
+        "Comparer la croissance mesurée dans les deux groupes.",
+        "Formuler une hypothèse sur l’effet de la lumière.",
+        "Présenter les résultats et la méthode à une autre équipe.",
+        "Cultiver deux groupes dans les mêmes conditions, sauf pour la lumière."
+      ],
+      "answer": [1, 3, 0, 2],
+      "clue": "La science se construit collectivement",
+      "hint": "On doit pouvoir expliquer ce qu’on cherche avant de faire une mesure.",
+      "explanation": "L’hypothèse guide la comparaison. En faisant varier seulement la lumière, on peut mieux interpréter les différences, puis permettre à une autre équipe de vérifier l’expérience."
+    },
+    {
+      "id": "health",
+      "asset": "industrial_technologies",
+      "title": "Un médicament pas comme les autres",
+      "badge": { "name": "Biomédicament", "mark": "SA" },
+      "type": "order",
+      "scenario": "Le pavillon prépare une visite de la plateforme. Quatre panneaux expliquent le chemin d’un anticorps thérapeutique, de la cellule au médicament.",
+      "question": "Dans quel ordre faut-il installer les panneaux ?",
+      "items": [
+        "Récupérer et purifier l’anticorps produit.",
+        "Cultiver les cellules productrices.",
+        "Vérifier la qualité du médicament obtenu.",
+        "Choisir les cellules capables de produire l’anticorps."
+      ],
+      "answer": [3, 1, 0, 2],
+      "clue": "De la cellule au médicament : comment ça marche ?",
+      "hint": "Avant de récupérer l’anticorps, il faut avoir des cellules qui le fabriquent.",
+      "explanation": "Les cellules produisent l’anticorps. On le récupère et on le purifie. Les contrôles accompagnent toute la fabrication, jusqu’à la vérification du médicament obtenu."
+    },
+    {
+      "id": "industrial",
+      "asset": "industrial_exterior",
+      "title": "L’usine du vivant",
+      "badge": { "name": "Usine cellulaire", "mark": "IN" },
+      "type": "choice",
+      "scenario": "Une équipe souhaite fabriquer une vitamine. Elle a comparé trois cultures. La bactérie A a produit une enzyme, la levure B une vitamine et le champignon C un arôme.",
+      "question": "Quelle culture mérite d’être étudiée pour ce projet, et pourquoi ?",
+      "items": [
+        "La bactérie A, car une enzyme est toujours une vitamine.",
+        "Le champignon C, car son arôme indique la présence de la vitamine.",
+        "La levure B, car c’est elle qui a produit la molécule recherchée."
+      ],
+      "answer": [2],
+      "clue": "Tu as déjà vu une usine… cellulaire ?",
+      "hint": "L’équipe s’intéresse au produit obtenu, et chaque culture donne ici un produit différent.",
+      "explanation": "Le résultat de la levure B correspond à l’objectif. Il reste à vérifier que la production est régulière et qu’elle fonctionne à une plus grande échelle."
+    },
+    {
+      "id": "analyses",
+      "asset": "analyses_hall",
+      "title": "Le lot suspect",
+      "badge": { "name": "Contrôle qualité", "mark": "CQ" },
+      "type": "choice",
+      "scenario": "Dans ce contrôle fictif, un lot est conforme si sa mesure est comprise entre 8 et 12 unités, bornes incluses, et si le code du prélèvement est lisible.",
+      "question": "Quel lot satisfait les deux critères ?",
+      "items": [
+        "Lot A · 10 unités · code illisible",
+        "Lot B · 12 unités · code lisible",
+        "Lot C · 13 unités · code lisible"
+      ],
+      "answer": [1],
+      "clue": "La fiabilité, ça se démontre",
+      "hint": "Vérifie à la fois la valeur et la possibilité de rattacher le résultat au bon prélèvement.",
+      "explanation": "Le lot B est identifiable et sa mesure est à la limite supérieure autorisée dans le jeu. Le lot A perd sa traçabilité et le lot C dépasse la limite."
+    },
+    {
+      "id": "plant",
+      "asset": "plant_greenhouse",
+      "title": "La serre mystérieuse",
+      "badge": { "name": "Alliances du sol", "mark": "VE" },
+      "type": "multiple",
+      "scenario": "Dans la serre, un schéma de mycorhize a perdu ses flèches. Il doit montrer ce que s’échangent la plante et le champignon qui vit avec ses racines.",
+      "question": "Quelles flèches complètent le schéma ?",
+      "items": [
+        "Les filaments du champignon aident la plante à trouver de l’eau et des minéraux.",
+        "Le champignon fabrique les sucres de la plante grâce à la lumière.",
+        "La racine fournit la lumière au champignon.",
+        "La plante fournit au champignon des sucres produits par photosynthèse."
+      ],
+      "answer": [0, 3],
+      "clue": "Sous nos pieds, les plantes ont-elles des alliés secrets ?",
+      "hint": "La partie verte capte la lumière, tandis que les filaments du champignon explorent le sol.",
+      "explanation": "La plante fournit des sucres au champignon. Les filaments peuvent améliorer l’accès de la plante à l’eau et aux minéraux. Chacun apporte quelque chose à l’association."
+    },
+    {
+      "id": "environment",
+      "asset": "environment_hall",
+      "title": "Une rivière en danger",
+      "badge": { "name": "Gardien de l’eau", "mark": "EA" },
+      "type": "multiple",
+      "scenario": "Une station prépare le traitement d’une eau usée riche en matières organiques. À la sortie, l’eau paraît plus claire.",
+      "question": "Quelles décisions l’équipe doit-elle prendre ?",
+      "items": [
+        "Déclarer l’eau potable parce qu’elle paraît claire.",
+        "Utiliser un traitement biologique pour dégrader une partie des matières organiques.",
+        "Contrôler la qualité de l’eau avant de décider de son usage.",
+        "Arrêter les contrôles dès que les matières visibles ont disparu."
+      ],
+      "answer": [1, 2],
+      "clue": "Et si des microbes nettoyaient nos eaux usées ?",
+      "hint": "Une eau claire peut encore contenir des éléments invisibles.",
+      "explanation": "Les microorganismes peuvent dégrader une partie de la pollution organique. L’apparence de l’eau ne suffit pas pour décider de son usage."
+    },
+    {
+      "id": "food",
+      "asset": "food_exterior",
+      "title": "Les ingrédients invisibles",
+      "badge": { "name": "Fermentation", "mark": "FO" },
+      "type": "multiple",
+      "scenario": "Pour une exposition du Food Lab, les étiquettes du pain et du yaourt ont été mélangées. Il manque le nom des microorganismes qui aident à les fabriquer.",
+      "question": "Quelles associations faut-il retenir ?",
+      "items": [
+        "Pain à la levure · des levures contribuent à faire lever la pâte.",
+        "Yaourt · des microalgues transforment le lait en yaourt.",
+        "Yaourt · des bactéries lactiques fermentent le lait.",
+        "Pain à la levure · des microalgues remplacent les levures de la recette."
+      ],
+      "answer": [0, 2],
+      "clue": "Des microorganismes pour fabriquer nos aliments, vraiment ?",
+      "hint": "Le pain à la levure et le yaourt font intervenir deux familles différentes de microorganismes.",
+      "explanation": "Les levures participent à la levée de la pâte. Dans le yaourt, des bactéries lactiques transforment une partie du lactose du lait. La fermentation aide à fabriquer les deux aliments."
+    },
+    {
+      "id": "forensic",
+      "asset": "forensic_hall",
+      "title": "L’affaire de l’ADN inconnu",
+      "badge": { "name": "Trace et preuve", "mark": "ADN" },
+      "type": "choice",
+      "scenario": "Dans cette simulation, une trace porte le profil simplifié 2–5–3. Les références sont A = 2–3–5, B = 2–5–3 et C = 2–5–4.",
+      "question": "Quel compte rendu respecte les données ?",
+      "items": [
+        "Le profil correspond à la référence A parce qu’on retrouve les mêmes valeurs.",
+        "Le profil correspond à la référence B et donne l’heure du dépôt de la trace.",
+        "Le profil correspond à la référence B. Les circonstances du dépôt restent inconnues."
+      ],
+      "answer": [2],
+      "clue": "Un profil ADN renseigne sur une origine, pas sur toute une histoire",
+      "hint": "Compare les trois positions une à une. Le code donne des indices sur une origine possible.",
+      "explanation": "Seule la référence B correspond aux trois positions. Une correspondance de profil ne fournit à elle seule ni la date ni les circonstances du dépôt."
+    },
+    {
+      "id": "marine",
+      "asset": "marine_pilot",
+      "title": "Les trésors de l’océan",
+      "badge": { "name": "Lumière marine", "mark": "ME" },
+      "type": "choice",
+      "scenario": "Une équipe cherche un outil pour repérer certaines cellules avec un appareil qui détecte la lumière. Une algue rouge contient un pigment qui réémet une partie de la lumière qu’il reçoit.",
+      "question": "Quel usage tire parti de cette propriété ?",
+      "items": [
+        "Utiliser le pigment comme marqueur fluorescent pour repérer une cible.",
+        "Déduire de sa couleur le nombre exact de cellules présentes dans l’océan.",
+        "Utiliser la couleur du pigment pour remplacer un comptage de cellules."
+      ],
+      "answer": [0],
+      "clue": "Un pigment d’algue devient un marqueur fluorescent",
+      "hint": "L’appareil peut détecter la lumière émise par le pigment.",
+      "explanation": "En associant ce pigment fluorescent à un moyen de reconnaître une cible, les scientifiques peuvent repérer certaines cellules par leur signal lumineux."
+    },
+    {
+      "id": "bioeconomy",
+      "asset": "bioeconomy_pavilion",
+      "title": "Rien ne se perd",
+      "badge": { "name": "Matière en boucle", "mark": "BE" },
+      "type": "order",
+      "scenario": "Un atelier produit des jus de fruits. Les peaux et la pulpe restantes contiennent des matières utiles. Une équipe propose de les valoriser en cascade.",
+      "question": "Dans quel ordre étudier puis utiliser ce résidu ?",
+      "items": [
+        "Vérifier ce que contient le résidu et quelles quantités sont disponibles.",
+        "Étudier un usage pour la matière qui reste après l’extraction.",
+        "Extraire un ingrédient utile si le projet est faisable."
+      ],
+      "answer": [0, 2, 1],
+      "clue": "Une même biomasse peut-elle servir à plusieurs choses ?",
+      "hint": "On commence par connaître la ressource. L’expression « en cascade » indique un usage après l’autre.",
+      "explanation": "La matière peut servir à plusieurs usages successifs. Le choix dépend de ce qu’elle contient, de la demande et des ressources qu’il faut mobiliser pour la transformer."
+    },
+    {
+      "id": "space",
+      "asset": "space_hall",
+      "title": "Survivre sur Mars",
+      "badge": { "name": "Boucle de vie", "mark": "OR" },
+      "type": "choice",
+      "scenario": "La base reçoit peu de ravitaillement. L’équipe doit dessiner un circuit où une partie de l’eau utilisée peut servir à nouveau aux cultures.",
+      "question": "Quel schéma ferme une partie de la boucle de l’eau ?",
+      "items": [
+        "Réserve → cultures → rejet de toute l’eau.",
+        "Cultures → récupération → traitement et contrôle → cultures.",
+        "Eau usée → cultures → rejet de l’eau."
+      ],
+      "answer": [1],
+      "clue": "Fermer les boucles",
+      "hint": "Cherche le circuit où l’eau revient au point de départ après être devenue adaptée à l’usage prévu.",
+      "explanation": "Récupérer, traiter et contrôler l’eau permet d’en réutiliser une partie. Une boucle réduit les besoins de ravitaillement et demande un suivi."
+    },
+    {
+      "id": "europe",
+      "asset": "europe_biotech_pavilion",
+      "title": "Mission européenne",
+      "badge": { "name": "Science en réseau", "mark": "EU" },
+      "type": "multiple",
+      "scenario": "Une équipe dispose d’un appareil de mesure et une autre a accès aux échantillons de plusieurs régions. Elles veulent comparer leurs résultats.",
+      "question": "Quelles décisions rendent leur projet commun plus solide ?",
+      "items": [
+        "Changer la façon de mesurer en cours de projet sans l’indiquer.",
+        "Mettre en commun les échantillons et les compétences de mesure.",
+        "Comparer uniquement les valeurs les plus élevées.",
+        "S’accorder sur une façon de mesurer et de décrire les résultats."
+      ],
+      "answer": [1, 3],
+      "clue": "Pourquoi les équipes biotech travaillent-elles ensemble en Europe ?",
+      "hint": "Les deux équipes ont des ressources complémentaires. Pour comparer des mesures, elles doivent aussi s’entendre sur ce qu’elles mesurent.",
+      "explanation": "Le partenariat relie des compétences et des ressources que chaque équipe n’a pas seule. Une méthode partagée aide à comparer les résultats."
+    },
+    {
+      "id": "orientation",
+      "asset": "orientation_exterior",
+      "title": "Qui fait quoi ?",
+      "badge": { "name": "Métiers des biotechs", "mark": "MO" },
+      "type": "multiple",
+      "scenario": "Trois élèves passent une journée auprès des équipes d’un atelier biotech. Il faut relier leurs activités à la bonne équipe.",
+      "question": "Quelles affectations sont cohérentes ?",
+      "items": [
+        "Production · suivre les paramètres d’une culture.",
+        "Contrôle · réaliser une mesure sur un échantillon.",
+        "Qualité · choisir seule le résultat que le laboratoire doit obtenir.",
+        "Qualité · tenir à jour les documents et améliorer les pratiques.",
+        "Production · remplacer la mesure d’un échantillon par une estimation visuelle."
+      ],
+      "answer": [0, 1, 3],
+      "clue": "Produire, analyser et organiser la qualité : trois activités différentes",
+      "hint": "Une équipe fabrique, une mesure et une s’assure que les pratiques sont bien définies et suivies.",
+      "explanation": "La production suit la fabrication. Le contrôle réalise les mesures. La qualité organise les exigences et le suivi des pratiques. Ces équipes se complètent."
+    },
+    {
+      "id": "igem",
+      "asset": "campus_igem",
+      "title": "Mission iGEM",
+      "badge": { "name": "Projet iGEM", "mark": "IG" },
+      "type": "order",
+      "scenario": "Sur le parvis, la sculpture d’une bactérie rappelle le thème du pavillon. Une équipe iGEM veut proposer une idée pour réduire le gaspillage de fruits au lycée.",
+      "question": "Remets les cartes de préparation du projet dans l’ordre.",
+      "items": [
+        "Définir comment évaluer l’utilité de l’idée et discuter de ses limites.",
+        "Observer quand les fruits sont gaspillés et en parler avec les personnes concernées.",
+        "Présenter au jury les éléments recueillis et les questions qui restent.",
+        "Proposer une idée de biotechnologie qui répond au problème observé."
+      ],
+      "answer": [1, 3, 0, 2],
+      "hint": "Avant de proposer une solution, l’équipe doit comprendre ce qui arrive aux fruits et pourquoi.",
+      "explanation": "Un projet part d’un problème compris avec les personnes concernées. L’équipe propose une idée, réfléchit à son évaluation et explique au jury ce qu’elle a établi."
+    }
+  ]
+}

@@ -53,6 +53,7 @@ async function startCampus() {
       asset: A.campus_igem,
       guide: 'Le pavillon du concours iGEM de biologie de synthèse.',
       positions: [],
+      challenge: 'igem',
     },
   ];
   let plaza = 0;
@@ -62,6 +63,7 @@ async function startCampus() {
   let panX = 0;
   let moveStart = null;
   let infoTrigger = null;
+  let game;
 
   function makeHotspot(label, action, isEntry = false) {
     const button = document.createElement('button');
@@ -133,6 +135,7 @@ async function startCampus() {
     $('new-poles').textContent = `Parvis ${String(plaza + 2).padStart(2, '0')} / ${total}`;
     $('new-poles').setAttribute('aria-label', 'Visiter le parvis suivant');
     $('home-guide').textContent = guide;
+    game?.setLocation(plazas[plaza].challenge);
   }
 
   function setPlaza(next) {
@@ -179,12 +182,12 @@ async function startCampus() {
     }
   }
 
-  function goZone(id) {
+  function goZone(id, index = 0) {
     if (!Z[id]) return;
     zone = id;
     homePlaza = plazas.findIndex(({ positions }) => positions.some(([key]) => key === id));
     if (homePlaza < 0) homePlaza = 0;
-    showRoom(0);
+    showRoom(index);
   }
 
   function showRoom(index) {
@@ -227,6 +230,7 @@ async function startCampus() {
 
     renderDiscoveries(room.points, overview);
     renderPlaces(data.rooms, overview);
+    game?.setLocation(zone, room.asset);
     heroTitle.focus({ preventScroll: true });
   }
 
@@ -313,6 +317,13 @@ async function startCampus() {
     showRoom((roomIndex + offset + count) % count);
   }
 
+  function goPlaza(index) {
+    if (zone) home();
+    toggleDirectory(false);
+    setPlaza(index);
+    $('plaza-left').focus({ preventScroll: true });
+  }
+
   function buildNav() {
     function addDirectoryEntry({ name, subtitle, imageSrc }, action) {
       const button = document.createElement('button');
@@ -338,12 +349,7 @@ async function startCampus() {
 
     plazas.forEach(({ name, guide, asset, positions }, index) => {
       if (!positions.length) {
-        addDirectoryEntry({ name, subtitle: guide, imageSrc: asset }, () => {
-          if (zone) home();
-          toggleDirectory(false);
-          setPlaza(index);
-          $('plaza-left').focus({ preventScroll: true });
-        });
+        addDirectoryEntry({ name, subtitle: guide, imageSrc: asset }, () => goPlaza(index));
         return;
       }
       const heading = document.createElement('div');
@@ -404,6 +410,7 @@ async function startCampus() {
     $('full').setAttribute('aria-label', document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran');
   });
   document.addEventListener('keydown', event => {
+    if ($('jeu-dialog').open) return;
     if (event.key === 'Escape') {
       if (info.classList.contains('show')) closeInfo();
       else toggleDirectory(false);
@@ -436,6 +443,45 @@ async function startCampus() {
   home();
   $('loading').remove();
   for (const { asset } of plazas.slice(1)) new Image().src = asset;
+  if (typeof $('jeu-dialog').showModal === 'function') {
+    demarrerJeu().catch(error => console.error('Jeu du campus indisponible', error));
+  }
+
+  async function demarrerJeu() {
+    const [{ creerJeu }, config] = await Promise.all([
+      import('./jeu.js?v=1'),
+      loadJSON('./assets/enigmes.json'),
+    ]);
+    const lieux = Object.fromEntries(config.challenges.map(({ id, asset }) => {
+      const data = Z[id];
+      if (data) {
+        const index = data.rooms.findIndex(room => room.asset === asset);
+        const room = index === 0 ? 'Présentation du pavillon' : data.rooms[index].name;
+        return [id, { name: data.name, room, color: data.color, index }];
+      }
+      const index = plazas.findIndex(place => place.challenge === id);
+      return [id, { name: 'Pavillon iGEM', room: plazas[index].name, color: '#b5ed9b', index }];
+    }));
+    $('btn-jeu').addEventListener('click', () => {
+      closeInfo(false);
+      toggleDirectory(false);
+    });
+    game = creerJeu(config, {
+      lieux,
+      visiter({ id }) {
+        if (Z[id]) goZone(id, lieux[id].index);
+        else goPlaza(lieux[id].index);
+      },
+      lireFiche({ id, asset, clue }) {
+        const room = Z[zone]?.rooms[roomIndex];
+        if (zone !== id || room?.asset !== asset) return;
+        const index = room.points.findIndex(point => point.title === clue);
+        if (index >= 0) openInfo(index, $('btn-jeu'));
+      },
+    });
+    if (zone) game.setLocation(zone, Z[zone].rooms[roomIndex].asset);
+    else game.setLocation(plazas[plaza].challenge);
+  }
 }
 
 startCampus().catch(error => {

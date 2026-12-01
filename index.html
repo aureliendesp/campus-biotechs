@@ -7,6 +7,7 @@
 <meta name="description" content="Visite libre du Campus Biotechs Occitanie : explorez les espaces du vivant, leurs enjeux et leurs solutions.">
 <title>Campus Biotechs Occitanie</title>
 <link rel="stylesheet" href="./assets/campus.css?v=8">
+<link rel="stylesheet" href="./assets/jeu.css?v=1">
 </head>
 <body>
 <div id="loading" role="status">Chargement du campus…</div>
@@ -41,6 +42,10 @@
 </span>
 <span id="room-pos" hidden>
 </span>
+<button type="button" class="control" id="btn-jeu" aria-haspopup="dialog" aria-controls="jeu-dialog" hidden>
+<span class="jeu-symbole" aria-hidden="true">✦</span>
+<span id="jeu-libelle">Jeu</span>
+</button>
 <button type="button" class="control icon-control" id="btn-directory" aria-label="Explorer les parvis et les pavillons" title="Explorer les parvis et les pavillons" aria-controls="directory" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M3 5.5 9 3l6 2.5L21 3v15.5l-6 2.5-6-2.5L3 21zM9 3v15.5M15 5.5V21"/>
@@ -87,8 +92,18 @@
 <div id="foot">
 </div>
 </aside>
+<dialog id="jeu-dialog" aria-labelledby="jeu-titre">
+<header class="jeu-entete">
+<h2 id="jeu-titre" tabindex="-1">Carnet du campus</h2>
+<form method="dialog">
+<button type="submit" class="jeu-fermer" aria-label="Fermer le carnet">×</button>
+</form>
+</header>
+<div id="jeu-contenu"></div>
+<footer id="jeu-pied" hidden></footer>
+</dialog>
 </main>
-<script type="module" src="./assets/campus.js?v=11">
+<script type="module" src="./assets/campus.js?v=12">
 </script>
 </body>
 </html>

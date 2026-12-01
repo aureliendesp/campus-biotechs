@@ -28,6 +28,12 @@ La visite utilise des chemins relatifs : elle fonctionne sous le sous-chemin d�
 
 Les positions des bâtiments sur les trois parvis sont définies dans `homePositions`, dans `assets/campus.js`.
 
+## Modifier les énigmes et les badges
+
+`assets/enigmes.json` contient les 14 énigmes, leur emplacement et la fiche qui sert d’indice. Chaque réussite rapporte 10 points et un badge. Le carnet sauvegarde les badges dans le navigateur.
+
+Pour ajouter un visuel de badge, déposer son fichier dans `images/` et renseigner le champ `badge.image` de l’énigme, par exemple `images/badges/biomedicament.webp`. Garder l’identifiant `id` pour retrouver les badges déjà gagnés.
+
 ## Vérifier localement
 
 Node.js 20 ou ultérieur suffit ; aucune dépendance à installer.

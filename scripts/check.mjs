@@ -5,6 +5,7 @@ const root = new URL('../', import.meta.url);
 const readJSON = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const zones = await readJSON('contenus.json');
 const assets = await readJSON('assets/images.json');
+const game = await readJSON('assets/enigmes.json');
 let rooms = 0;
 let discoveries = 0;
 
@@ -40,3 +41,31 @@ for (const match of html.matchAll(/(?:src|href)="(\.\/[^"?#]+)(?:[?#][^"]*)?"/gu
   assert.ok((await stat(new URL(match[1], root))).isFile(), `Fichier absent : ${match[1]}`);
 }
 console.log(`${Object.keys(zones).length} univers · ${rooms} lieux · ${discoveries} fiches · ${Object.keys(assets).length} références d’images : OK`);
+
+assert.ok(Number.isInteger(game.pointsPerBadge) && game.pointsPerBadge > 0, 'Barème du jeu invalide');
+const expectedChallenges = [...Object.keys(zones), 'igem'].sort();
+assert.deepEqual(game.challenges.map(challenge => challenge.id).sort(), expectedChallenges, 'Une énigme par pavillon');
+for (const challenge of game.challenges) {
+  const { id, asset, title, badge, type, scenario, question, items, answer, clue, hint, explanation } = challenge;
+  assert.ok([title, badge?.name, badge?.mark, scenario, question, hint, explanation].every(text =>
+    typeof text === 'string' && text.trim()), `Énigme incomplète : ${id}`);
+  assert.ok(['choice', 'multiple', 'order'].includes(type), `Type d’énigme inconnu : ${id}`);
+  assert.ok(items.length >= 2 && new Set(items).size === items.length &&
+    items.every(item => typeof item === 'string' && item.trim()), `Choix invalides : ${id}`);
+  assert.ok(answer.length > 0 && new Set(answer).size === answer.length &&
+    answer.every(index => Number.isInteger(index) && index >= 0 && index < items.length), `Réponse invalide : ${id}`);
+  if (type === 'choice') assert.equal(answer.length, 1, `Une seule réponse attendue : ${id}`);
+  if (type === 'multiple') assert.ok(answer.length >= 2 && answer.length < items.length, `Sélection invalide : ${id}`);
+  if (type === 'order') assert.equal(answer.length, items.length, `Ordre incomplet : ${id}`);
+  if (id === 'igem') {
+    assert.equal(asset, 'campus_igem', 'L’énigme iGEM se joue sur son parvis');
+  } else {
+    const room = zones[id].rooms.find(place => place.asset === asset);
+    assert.ok(room?.points.some(point => point.title === clue), `Lieu ou fiche d’indice introuvable : ${id}`);
+  }
+  if (badge.image) {
+    assert.match(badge.image, /^images\/[a-zA-Z0-9_\-/]+\.(webp|png|jpe?g|svg)$/u, `Image de badge invalide : ${id}`);
+    assert.ok((await stat(new URL(badge.image, root))).isFile(), `Image de badge absente : ${id}`);
+  }
+}
+console.log(`${game.challenges.length} énigmes · ${game.challenges.length * game.pointsPerBadge} points : OK`);

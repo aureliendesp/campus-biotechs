@@ -1,0 +1,425 @@
+#btn-jeu {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+#btn-jeu .jeu-symbole {
+  color: #dec8ff;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+#btn-jeu.jeu-disponible {
+  background: #e6d5ff;
+  border-color: #f7f0ff;
+  color: #281641;
+}
+
+#btn-jeu.jeu-disponible .jeu-symbole {
+  color: #542488;
+}
+
+#jeu-dialog {
+  --jeu-fond: #f7f5fa;
+  --jeu-texte: #231b32;
+  --jeu-secondaire: #584e68;
+  --jeu-violet: #4a2a76;
+  --jeu-bordure: #ded8e8;
+  width: min(940px, calc(100% - 28px));
+  max-height: min(860px, calc(100dvh - 28px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--jeu-bordure);
+  border-radius: 22px;
+  background: var(--jeu-fond);
+  color: var(--jeu-texte);
+  color-scheme: light;
+  box-shadow: 0 24px 96px #100d25a6;
+}
+
+#jeu-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+#jeu-dialog[data-view="enigme"] {
+  width: min(690px, calc(100% - 28px));
+}
+
+#jeu-dialog::backdrop {
+  background: rgba(11, 12, 24, .74);
+  backdrop-filter: blur(5px);
+}
+
+#jeu-dialog :focus-visible {
+  outline: 3px solid #6b3bb0;
+  outline-offset: 3px;
+}
+
+#jeu-dialog .jeu-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 23px 26px 15px;
+}
+
+#jeu-titre {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.5vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+#jeu-titre:focus {
+  outline: none;
+}
+
+#jeu-dialog .jeu-fermer {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--jeu-bordure);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.5rem;
+  color: var(--jeu-texte);
+  cursor: pointer;
+}
+
+#jeu-contenu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 26px 26px;
+}
+
+#jeu-pied {
+  border-top: 1px solid var(--jeu-bordure);
+  padding: 10px 26px 13px;
+}
+
+#jeu-dialog .jeu-score {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 13px 22px;
+  padding: 17px 20px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  background: linear-gradient(108deg, #281a47, #52377a);
+  color: #fff;
+}
+
+#jeu-dialog .jeu-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+}
+
+#jeu-dialog .jeu-total strong {
+  font-size: clamp(1.35rem, 4vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+
+#jeu-dialog .jeu-total span {
+  font-size: .9rem;
+  color: #ede5fa;
+}
+
+#jeu-dialog .jeu-progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  accent-color: #b7efb5;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff2b;
+  overflow: hidden;
+}
+
+#jeu-dialog .jeu-progress::-webkit-progress-bar { background: #ffffff2b; }
+#jeu-dialog .jeu-progress::-webkit-progress-value { background: #b7efb5; border-radius: 8px; }
+#jeu-dialog .jeu-progress::-moz-progress-bar { background: #b7efb5; }
+
+#jeu-dialog .jeu-intro {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+#jeu-dialog .jeu-lieu {
+  margin: 0 0 10px;
+  color: var(--jeu-violet);
+  font-weight: 720;
+  font-size: .875rem;
+}
+
+#jeu-dialog .jeu-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+#jeu-dialog .jeu-button {
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--jeu-bordure);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--jeu-texte);
+  font-size: .875rem;
+  font-weight: 720;
+  cursor: pointer;
+}
+
+#jeu-dialog .jeu-principal {
+  border-color: var(--jeu-violet);
+  background: var(--jeu-violet);
+  color: #fff;
+}
+
+#jeu-dialog .jeu-button:disabled {
+  border-color: #d7d0e3;
+  background: #ded8e8;
+  color: #594f6b;
+  cursor: default;
+}
+
+#jeu-dialog .jeu-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+  gap: 10px;
+}
+
+#jeu-dialog .jeu-tuile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 13px 11px;
+  text-align: left;
+  color: inherit;
+  border: 1px solid var(--jeu-bordure);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+#jeu-dialog .jeu-tuile-obtenue {
+  border-color: #bcd6bb;
+  background: #f2f9ef;
+}
+
+#jeu-dialog :is(.jeu-tuile, .jeu-option):hover {
+  border-color: #8c6cb5;
+}
+
+#jeu-dialog .jeu-tuile-texte {
+  display: grid;
+  gap: 4px;
+  font-size: .875rem;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+#jeu-dialog .jeu-tuile-texte span {
+  color: var(--jeu-secondaire);
+  font-size: .8rem;
+}
+
+#jeu-dialog .jeu-tuile-texte .jeu-tuile-lieu {
+  font-size: .75rem;
+}
+
+#jeu-dialog .jeu-tuile-obtenue .jeu-tuile-lieu {
+  color: #2f6738;
+  font-weight: 720;
+}
+
+#jeu-dialog .jeu-badge {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  aspect-ratio: 1;
+  border: 1px dashed #aaa0ba;
+  border-radius: 14px;
+  background: #f2eef7;
+  color: #55496a;
+  font-size: .8rem;
+  font-weight: 850;
+  letter-spacing: .06em;
+}
+
+#jeu-dialog .jeu-badge-obtenu {
+  border: 1px solid #24193530;
+  background: var(--jeu-couleur-badge, #dec8ff);
+  color: #221637;
+}
+
+#jeu-dialog .jeu-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#jeu-dialog .jeu-stockage {
+  margin: 20px 0 0;
+  color: var(--jeu-secondaire);
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+#jeu-dialog .jeu-choix {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+#jeu-dialog .jeu-choix legend {
+  padding: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 750;
+}
+
+#jeu-dialog .jeu-consigne {
+  margin: 5px 0 10px;
+  color: var(--jeu-secondaire);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+#jeu-dialog .jeu-option {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 49px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--jeu-bordure);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--jeu-texte);
+  font-size: .95rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+#jeu-dialog .jeu-option[aria-pressed="true"] {
+  background: #f0e9fa;
+  border-color: #8c6cb5;
+}
+
+#jeu-dialog .jeu-selection {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #a798bc;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+#jeu-dialog .jeu-option[aria-pressed="true"] .jeu-selection {
+  border-color: var(--jeu-violet);
+  background: var(--jeu-violet);
+  color: #fff;
+}
+
+#jeu-dialog .jeu-indice {
+  margin: 5px 0 8px;
+  border-block-end: 1px solid var(--jeu-bordure);
+  color: var(--jeu-secondaire);
+}
+
+#jeu-dialog .jeu-indice summary {
+  min-height: 44px;
+  padding: 11px 2px;
+  color: var(--jeu-violet);
+  font-weight: 720;
+  cursor: pointer;
+}
+
+#jeu-dialog .jeu-indice p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+#jeu-dialog .jeu-lire {
+  padding: 0 0 12px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--jeu-violet);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  cursor: pointer;
+}
+
+#jeu-dialog .jeu-feedback {
+  margin: 0;
+  color: #873e23;
+  font-weight: 640;
+  font-size: .9rem;
+}
+
+#jeu-dialog .jeu-feedback:not(:empty) {
+  margin-bottom: 8px;
+}
+
+#jeu-dialog .jeu-recompense {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 18px;
+}
+
+#jeu-dialog .jeu-recompense .jeu-badge {
+  width: 66px;
+  font-size: 1.1rem;
+}
+
+#jeu-dialog .jeu-recompense h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+#jeu-dialog .jeu-recompense p {
+  margin: 3px 0 0;
+  color: var(--jeu-violet);
+  font-weight: 750;
+}
+
+@media (max-width: 760px) {
+  #jeu-dialog .jeu-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 490px) {
+  #jeu-dialog { border-radius: 16px; }
+  #jeu-dialog .jeu-entete { padding: 15px 15px 10px; }
+  #jeu-contenu { padding: 3px 15px 18px; }
+  #jeu-pied { padding-inline: 15px; }
+  #jeu-dialog .jeu-tuile { flex-direction: column; align-items: flex-start; }
+  #jeu-dialog .jeu-score { padding: 13px 15px; }
+}
+
+@media (max-height: 420px) {
+  #jeu-dialog .jeu-entete { padding-block: 9px; }
+  #jeu-titre { font-size: 1.5rem; }
+}

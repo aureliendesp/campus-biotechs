@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Visite immersive du Campus Biotechs Occitanie, reprise de la V27 pour GitHub Pages.",
   "scripts": {
-    "check": "node --check assets/campus.js && node scripts/check.mjs",
+    "check": "node --check assets/campus.js && node --check assets/jeu.js && node scripts/check.mjs",
     "build": "node scripts/build.mjs"
   },
   "engines": { "node": ">=20" }
