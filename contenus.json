@@ -238,14 +238,14 @@
         "asset": "health_reception",
         "subtitle": "Depuis le hall, accédez aux espaces de bioproduction.",
         "entry": {
-          "asset": "health_hall",
-          "label": "Entrer dans le hall de bioproduction"
+          "asset": "industrial_technologies",
+          "label": "Entrer dans la plateforme de bioproduction"
         },
         "points": []
       },
       {
-        "name": "Le hall de bioproduction",
-        "asset": "health_hall",
+        "name": "La plateforme de bioproduction industrielle",
+        "asset": "industrial_technologies",
         "subtitle": "De la culture des cellules aux contrôles et outils de diagnostic.",
         "points": [
           {
@@ -283,6 +283,31 @@
             "source": "Commission européenne · in vitro diagnostic medical devices",
             "x": 50,
             "y": 48
+          }
+        ]
+      },
+      {
+        "name": "La biofonderie — Biotechnology 4.0",
+        "asset": "industrial_automation",
+        "subtitle": "Automatiser les essais, suivre les cultures et organiser le passage à l’échelle.",
+        "points": [
+          {
+            "title": "Une bioindustrie 4.0 : la bio-usine du futur",
+            "body": "Dans une bioindustrie, des capteurs peuvent mesurer la température, le pH ou l’oxygène d’une cuve. Des logiciels rassemblent ces données et aident les équipes à suivre la culture. La robotique et l’automatisation accélèrent certaines opérations répétitives, comme la préparation d’échantillons. Des modèles numériques peuvent représenter un procédé et aider à anticiper son évolution. Ces outils assistent les équipes : ils ne remplacent ni l’expérience ni la validation des résultats.",
+            "term": "Bioindustrie 4.0",
+            "definition": "Usage de capteurs, données et automatisation pour mieux suivre et piloter des procédés industriels.",
+            "source": "INRAE · procédés biotechnologiques",
+            "x": 28,
+            "y": 42
+          },
+          {
+            "title": "À quoi ressemble une biofonderie ?",
+            "body": "Une biofonderie réunit des équipements automatisés, des robots de pipetage, des microplaques, des analyseurs et des outils informatiques. Elle aide à préparer et comparer de nombreuses souches ou conditions expérimentales selon des méthodes standardisées. Son intérêt dépend autant de l’organisation des expériences et de l’expertise du personnel que des robots. Les résultats doivent encore être confirmés et testés à plus grande échelle.",
+            "term": "Biofonderie",
+            "definition": "Installation réunissant méthodes et équipements automatisés pour accélérer la conception, la fabrication et l’essai de systèmes biologiques.",
+            "source": "Ginkgo Bioworks / UK Biofoundry Network · principes de biofoundry",
+            "x": 72,
+            "y": 60
           }
         ]
       }
