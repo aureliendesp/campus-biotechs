@@ -234,6 +234,16 @@
         ]
       },
       {
+        "name": "Hall d’accueil",
+        "asset": "health_reception",
+        "subtitle": "Depuis le hall, accédez aux espaces de bioproduction.",
+        "entry": {
+          "asset": "health_hall",
+          "label": "Entrer dans le hall de bioproduction"
+        },
+        "points": []
+      },
+      {
         "name": "Le hall de bioproduction",
         "asset": "health_hall",
         "subtitle": "De la culture des cellules aux contrôles et outils de diagnostic.",
