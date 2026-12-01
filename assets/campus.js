@@ -27,12 +27,33 @@ async function startCampus() {
   const directoryButton = $('btn-directory');
   const info = $('info');
   const places = $('locations');
-  const homePositions = [
-    [['health', 11, 30], ['industrial', 31, 34], ['research', 50, 44],
-      ['plant', 69, 44], ['environment', 83, 32], ['orientation', 91, 51]],
-    [['food', 15, 47], ['analyses', 39, 47], ['forensic', 58, 53],
-      ['marine', 76, 48], ['space', 91, 52]],
-    [['bioeconomy', 31, 43], ['europe', 73, 43]],
+  const plazas = [
+    {
+      name: 'Parvis principal',
+      asset: A.campus,
+      guide: 'Explorez les bâtiments ou avancez vers les autres parvis.',
+      positions: [['health', 11, 30], ['industrial', 31, 34], ['research', 50, 44],
+        ['plant', 69, 44], ['environment', 83, 32], ['orientation', 91, 51]],
+    },
+    {
+      name: 'Parvis des nouveaux pôles',
+      asset: A.campus_extension,
+      guide: 'Explorez cinq pôles spécialisés.',
+      positions: [['food', 15, 47], ['analyses', 39, 47], ['forensic', 58, 53],
+        ['marine', 76, 48], ['space', 91, 52]],
+    },
+    {
+      name: 'Parvis Bioéconomie & Europe',
+      asset: A.campus_third_parvis,
+      guide: 'Découvrez la bioéconomie et les biotechnologies en Europe.',
+      positions: [['bioeconomy', 31, 43], ['europe', 73, 43]],
+    },
+    {
+      name: 'Parvis iGEM',
+      asset: A.campus_igem,
+      guide: 'Le pavillon du concours iGEM de biologie de synthèse.',
+      positions: [],
+    },
   ];
   let plaza = 0;
   let homePlaza = 0;
@@ -62,7 +83,7 @@ async function startCampus() {
 
   function renderHomeHotspots() {
     hotLayer.replaceChildren();
-    for (const [id] of homePositions[plaza]) {
+    for (const [id] of plazas[plaza].positions) {
       const button = makeHotspot(Z[id].name, () => goZone(id), true);
       button.id = `home-${id}`;
       hotLayer.appendChild(button);
@@ -80,7 +101,7 @@ async function startCampus() {
     const left = (w - rw) / 2 + panX;
     const top = (h - rh) / 2;
     campusImg.style.cssText = `left:${left}px;top:${top}px;width:${rw}px;height:${rh}px`;
-    for (const [id, x, y] of homePositions[plaza]) {
+    for (const [id, x, y] of plazas[plaza].positions) {
       const button = $(`home-${id}`);
       if (!button) continue;
       const bx = left + rw * x / 100;
@@ -95,30 +116,27 @@ async function startCampus() {
     const onHome = !zone;
     $('plaza-nav').hidden = !onHome;
     if (!onHome) return;
-    const names = ['Parvis principal', 'Parvis des nouveaux pôles', 'Parvis Bioéconomie & Europe'];
-    const guides = [
-      'Six grands domaines : explorez les bâtiments ou avancez vers les autres parvis',
-      'Cinq pôles spécialisés : explorez les bâtiments ou avancez vers le troisième parvis',
-      'Deux pavillons : découvrez la bioéconomie et les dynamiques biotech européennes',
-    ];
-    $('plaza-count').textContent = `${String(plaza + 1).padStart(2, '0')} / 03`;
-    $('plaza-name').textContent = names[plaza];
+    const total = String(plazas.length).padStart(2, '0');
+    const last = plaza === plazas.length - 1;
+    const { name, guide } = plazas[plaza];
+    $('plaza-count').textContent = `${String(plaza + 1).padStart(2, '0')} / ${total}`;
+    $('plaza-name').textContent = name;
+    campusImg.alt = name === 'Parvis iGEM'
+      ? 'Façade du pavillon iGEM et sculpture de bactérie en pierre'
+      : `Vue panoramique — ${name}`;
+    scene.setAttribute('aria-label', name);
     $('plaza-left').disabled = plaza === 0;
-    $('plaza-right').disabled = plaza === 2;
+    $('plaza-right').disabled = last;
     $('plaza-left').setAttribute('aria-label', plaza === 0 ? 'Aucun parvis précédent' : 'Retour au parvis précédent');
-    $('plaza-right').setAttribute('aria-label', plaza === 2 ? 'Dernier parvis' : 'Découvrir le parvis suivant');
-    $('new-poles').hidden = plaza === 2;
-    $('new-poles').textContent = `Parvis ${String(plaza + 2).padStart(2, '0')} / 03`;
+    $('plaza-right').setAttribute('aria-label', last ? 'Dernier parvis' : 'Découvrir le parvis suivant');
+    $('new-poles').hidden = last;
+    $('new-poles').textContent = `Parvis ${String(plaza + 2).padStart(2, '0')} / ${total}`;
     $('new-poles').setAttribute('aria-label', 'Visiter le parvis suivant');
-    $('home-guide').textContent = guides[plaza];
-  }
-
-  function plazaAsset() {
-    return [A.campus, A.campus_extension, A.campus_third_parvis][plaza];
+    $('home-guide').textContent = guide;
   }
 
   function setPlaza(next) {
-    if (next < 0 || next >= homePositions.length) return;
+    if (next < 0 || next >= plazas.length) return;
     plaza = next;
     homePlaza = next;
     panX = 0;
@@ -126,7 +144,7 @@ async function startCampus() {
     campusImg.classList.remove('plaza-transition');
     void campusImg.offsetWidth;
     campusImg.classList.add('plaza-transition');
-    campusImg.src = plazaAsset();
+    campusImg.src = plazas[plaza].asset;
     updatePlazaNav();
     imageDims();
   }
@@ -142,7 +160,6 @@ async function startCampus() {
     scene.removeAttribute('data-room');
     scene.removeAttribute('data-asset');
     scene.removeAttribute('role');
-    scene.setAttribute('aria-label', 'Panorama du campus');
     campusImg.classList.add('on');
     $('home-guide').classList.remove('hidden');
     for (const id of ['btn-back', 'room-pos']) $(id).hidden = true;
@@ -152,7 +169,7 @@ async function startCampus() {
     scene.style.removeProperty('--room-image');
     plaza = homePlaza;
     renderHomeHotspots();
-    campusImg.src = plazaAsset();
+    campusImg.src = plazas[plaza].asset;
     updatePlazaNav();
     imageDims();
     if (previousZone) {
@@ -165,7 +182,7 @@ async function startCampus() {
   function goZone(id) {
     if (!Z[id]) return;
     zone = id;
-    homePlaza = homePositions.findIndex(positions => positions.some(p => p[0] === id));
+    homePlaza = plazas.findIndex(({ positions }) => positions.some(([key]) => key === id));
     if (homePlaza < 0) homePlaza = 0;
     showRoom(0);
   }
@@ -297,40 +314,55 @@ async function startCampus() {
   }
 
   function buildNav() {
-    const groups = [
-      ['Parvis principal', ['research', 'health', 'industrial', 'environment', 'plant', 'orientation']],
-      ['Second parvis · pôles spécialisés', ['food', 'analyses', 'forensic', 'marine', 'space']],
-      ['Troisième parvis · bioéconomie et Europe', ['bioeconomy', 'europe']],
-    ];
-    groups.forEach(([title, keys], groupIndex) => {
+    function addDirectoryEntry({ name, subtitle, imageSrc }, action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (imageSrc) {
+        button.className = 'dir-new';
+        const image = document.createElement('img');
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = imageSrc;
+        const label = document.createElement('span');
+        label.textContent = name;
+        const description = document.createElement('small');
+        description.textContent = subtitle;
+        label.append(description);
+        button.append(image, label);
+      } else {
+        button.textContent = `${name}  ›`;
+      }
+      button.addEventListener('click', action);
+      directory.append(button);
+    }
+
+    plazas.forEach(({ name, guide, asset, positions }, index) => {
+      if (!positions.length) {
+        addDirectoryEntry({ name, subtitle: guide, imageSrc: asset }, () => {
+          if (zone) home();
+          toggleDirectory(false);
+          setPlaza(index);
+          $('plaza-left').focus({ preventScroll: true });
+        });
+        return;
+      }
       const heading = document.createElement('div');
       heading.className = 'dir-section';
-      heading.textContent = title;
+      heading.textContent = name;
       directory.appendChild(heading);
+      const keys = index === 0
+        ? ['research', 'health', 'industrial', 'environment', 'plant', 'orientation']
+        : positions.map(([key]) => key);
       keys.forEach(key => {
         const data = Z[key];
-        const button = document.createElement('button');
-        button.type = 'button';
-        if (groupIndex === 0) {
-          button.textContent = `${data.name}  ›`;
-        } else {
-          button.className = 'dir-new';
-          const image = document.createElement('img');
-          image.alt = '';
-          image.loading = 'lazy';
-          image.src = A[data.rooms[0].asset];
-          const label = document.createElement('span');
-          label.textContent = data.name;
-          const description = document.createElement('small');
-          description.textContent = data.subtitle;
-          label.appendChild(description);
-          button.append(image, label);
-        }
-        button.addEventListener('click', () => goZone(key));
-        directory.appendChild(button);
+        addDirectoryEntry({
+          name: data.name,
+          subtitle: data.subtitle,
+          imageSrc: index === 0 ? null : A[data.rooms[0].asset],
+        }, () => goZone(key));
       });
     });
-    const label = `Explorer les ${Object.keys(Z).length} univers`;
+    const label = 'Explorer les parvis et les pavillons';
     directoryButton.setAttribute('aria-label', label);
     directoryButton.title = label;
   }
@@ -403,8 +435,7 @@ async function startCampus() {
   buildNav();
   home();
   $('loading').remove();
-  new Image().src = A.campus_extension;
-  new Image().src = A.campus_third_parvis;
+  for (const { asset } of plazas.slice(1)) new Image().src = asset;
 }
 
 startCampus().catch(error => {

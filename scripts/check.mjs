@@ -28,7 +28,7 @@ for (const [id, zone] of Object.entries(zones)) {
     }
   }
 }
-for (const id of ['campus', 'campus_extension', 'campus_third_parvis']) assert.ok(assets[id], `Parvis manquant : ${id}`);
+for (const id of ['campus', 'campus_extension', 'campus_third_parvis', 'campus_igem']) assert.ok(assets[id], `Parvis manquant : ${id}`);
 for (const [id, path] of Object.entries(assets)) {
   assert.match(path, /^images\/[a-zA-Z0-9_\-]+\.(png|webp|jpe?g)$/u, `Chemin invalide : ${id}`);
   assert.ok((await stat(new URL(path, root))).isFile(), `Image absente : ${path}`);

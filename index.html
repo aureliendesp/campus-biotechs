@@ -36,22 +36,22 @@
 </section>
 <header id="overlay-top">
 <button type="button" class="control" id="btn-back" hidden>← Campus</button>
-<button type="button" class="control" id="new-poles" aria-label="Voir les nouveaux pôles">Parvis 02 / 03</button>
+<button type="button" class="control" id="new-poles" aria-label="Visiter le parvis suivant">Parvis 02 / 04</button>
 <span id="top-spacer">
 </span>
 <span id="room-pos" hidden>
 </span>
-<button type="button" class="control icon-control" id="btn-directory" aria-label="Explorer les 13 univers" title="Explorer les 13 univers" aria-controls="directory" aria-expanded="false">
+<button type="button" class="control icon-control" id="btn-directory" aria-label="Explorer les parvis et les pavillons" title="Explorer les parvis et les pavillons" aria-controls="directory" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M3 5.5 9 3l6 2.5L21 3v15.5l-6 2.5-6-2.5L3 21zM9 3v15.5M15 5.5V21"/>
 </svg>
 </button>
 <button type="button" class="control icon-control" id="full" aria-label="Plein écran" title="Plein écran">⛶</button>
 </header>
-<nav id="plaza-nav" aria-label="Naviguer entre les trois parvis">
+<nav id="plaza-nav" aria-label="Naviguer entre les parvis">
 <button id="plaza-left" class="plaza-arrow" type="button" aria-label="Retour au parvis principal">←</button>
 <div class="plaza-pill">
-<span id="plaza-count">01 / 03</span>
+<span id="plaza-count" aria-live="polite">01 / 04</span>
 <span id="plaza-name">Parvis principal</span>
 </div>
 <button id="plaza-right" class="plaza-arrow" type="button" aria-label="Découvrir le parvis suivant">→</button>
@@ -88,7 +88,7 @@
 </div>
 </aside>
 </main>
-<script type="module" src="./assets/campus.js?v=8">
+<script type="module" src="./assets/campus.js?v=9">
 </script>
 </body>
 </html>
